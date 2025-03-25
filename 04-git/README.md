@@ -1,3 +1,3 @@
 # 04-git
-Jakub Radziejewski 160148
-25.03.2025
+## Jakub Radziejewski 160148
+Date: 25.03.2025

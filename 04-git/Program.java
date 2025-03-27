@@ -1,5 +1,5 @@
 // Program to multiply numbers
-public class MultiplyTwoNumbers {
+public class Program {
 
     public static void main(String[] args) {
 

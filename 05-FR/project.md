@@ -41,8 +41,7 @@ A person offering goods at an auction.
 <a id="ac2"></a>
 ### AC2: Buyer
 
-A person intending to purchase a product at an auction..
-
+A person intending to purchase a product at an auction.
 
 ## User level use cases
 
@@ -51,14 +50,23 @@ A person intending to purchase a product at an auction..
 [Seller](#ac1):
 * [UC1](#uc1): Offering a product at an auction
 * [UC3](#uc3): Receiving auction outcome notification
-* [UC4](#uc5): Receiving money from [Buyer](#ac2)
-* [UC5](#uc5): Transfering a product to [Buyer](#ac2)
+* [UC4](#uc4): Receiving money from [Buyer](#ac2)
+* [UC5](#uc5): Transferring a product to [Buyer](#ac2)
+* [UC6](#uc6): Withdrawing a product from auction
+* [UC10](#uc10): List auction details
+* [UC11](#uc11): List product details
 
 [Buyer](#ac2):
 * [UC2](#uc2): Bidding on a product
 * [UC3](#uc3): Receiving auction outcome notification
-* [UC4](#uc4): Transfering money to [Seller](#ac1)
+* [UC4](#uc4): Transferring money to [Seller](#ac1)
 * [UC5](#uc5): Receiving a product from [Seller](#ac1)
+* [UC7](#uc7): Modifying a bid
+* [UC8](#uc8): Withdraw a bid
+* [UC9](#uc9): Withdraw a payment
+* [UC10](#uc10): List auction details
+* [UC11](#uc11): List product details
+* [UC12](#uc12): List payment details
 
 ---
 <a id="uc1"></a>
@@ -76,7 +84,7 @@ A person intending to purchase a product at an auction..
 **Alternative scenarios:** 
 
 4.A. Incorrect or incomplete product data has been entered.
-* 4.A.1. informs about incorrectly entered data.
+* 4.A.1. System informs about incorrectly entered data.
 * 4.A.2. Continue at step 2.
 
 ---
@@ -99,10 +107,8 @@ A person intending to purchase a product at an auction..
 * 2.A.1. End of use case.
 
 4.A. The bid is not greater by at least 1.00 Euro than the current highest bid.  ([BR1](#br1))
-* 4.A.1. Informs about invalid entered bid
-* 4.A.2 Continue at step 3. 
-
----
+* 4.A.1. Informs about invalid entered bid.
+* 4.A.2. Continue at step 3. 
 
 ---
 
@@ -114,8 +120,8 @@ A person intending to purchase a product at an auction..
 **Main scenario:**
 1. System automatically ends an auction when predefined amount of time elapsed. ([BR3](#br3)) ([BR6](#br6)) ([BR7](#br7))
 2. System selects a winner. ([BR2](#br2))
-2. System informs a [Buyer](#ac2) who placed the highest bid before the end of an auction about winning the auction.
-3. System informs a [Seller](#ac1) about who won the auction and what was the highest bid.
+3. System informs a [Buyer](#ac2) who placed the highest bid before the end of an auction about winning the auction.
+4. System informs a [Seller](#ac1) about who won the auction and what was the highest bid.
 
 **Alternative scenarios:** 
 
@@ -125,18 +131,17 @@ A person intending to purchase a product at an auction..
 * 1.A.3. End of use case.
 
 ---
----
 
 <a id="uc4"></a>
-### UC4: Transfering money to [Seller](#ac1)
+### UC4: Transferring money to [Seller](#ac1)
 
 **Actors:** [Seller](#ac1), [Buyer](#ac2)
 
 **Main scenario:**
 1. System checks the highest bid that has been made, and saves the money to be paid to [Seller](#ac1).
-2. System informs a [Buyer](#ac2) about the amount due to the [Seller](#ac1)
-3. [Buyer](#ac2) makes a payment to a [Seller](#ac1)
-4. System verifies if the payment has been made 
+2. System informs a [Buyer](#ac2) about the amount due to the [Seller](#ac1).
+3. [Buyer](#ac2) makes a payment to a [Seller](#ac1).
+4. System verifies if the payment has been made.
 5. System verifies if the amount of money paid is equal to the money saved in step 1. ([BR5](#br5))
 6. System informs [Buyer](#ac2) about a successful payment.
 7. System informs [Seller](#ac1) that a payment has been made.
@@ -155,12 +160,10 @@ A person intending to purchase a product at an auction..
 5.B. Amount of money paid is greater than expected value. ([BR5](#br5))
 * 5.B.1. System returns the [Buyer](#ac2) the excessive amount of money.
 
-
----
 ---
 
 <a id="uc5"></a>
-### UC5: Transfering a product to [Buyer](#ac2)
+### UC5: Transferring a product to [Buyer](#ac2)
 
 **Actors:** [Seller](#ac1), [Buyer](#ac2)
 
@@ -170,7 +173,6 @@ A person intending to purchase a product at an auction..
 3. System checks the validity of the object. ([BR4](#br4))
 4. System asks [Buyer](#ac2) to take the object.
 5. [Buyer](#ac2) takes the object.
-
 
 **Alternative scenarios:** 
 
@@ -182,6 +184,72 @@ A person intending to purchase a product at an auction..
 * 5.A.1. Return an object to [Seller](#ac1).
 
 ---
+
+<a id="uc6"></a>
+### UC6: Withdrawing a product from an auction 
+
+**Actors:** [Seller](#ac1)
+
+**Main scenario:**
+1. [Seller](#ac1) reports to a system a willingness to withdraw a product from an auction.
+2. System checks if no bid has been made on a product. ([BR3](#br3))
+3. System ends an auction.
+4. System asks [Seller](#ac1) to take the product.
+
+**Alternative scenarios:** 
+
+2.A. There is a bid made on the product.
+* 2.A.1. System informs [Seller](#ac1) that removal is unavailable.
+* 2.A.2. End of use case.
+
+---
+
+<a id="uc7"></a>
+### UC7: Modifying a bid 
+
+**Actors:** [Buyer](#ac2)
+
+**Main scenario:**
+1. [Buyer](#ac2) reports to the system a willingness to modify their bid.
+2. System checks if an auction is active. ([BR3](#br3))
+3. System checks if the new offer is greater than current highest bid. ([BR1](#br1))
+4. System changes the current highest bid.
+
+**Alternative scenarios:** 
+
+2.A. Time of the auction elapsed.
+* 2.A.1. End of use case.
+
+3.A. The bid is not greater by at least 1.00 Euro than the current highest bid. ([BR1](#br1))
+* 3.A.1. System informs about invalid entered bid.
+* 3.A.2. End of use case.
+
+---
+
+<a id="uc8"></a>
+### UC8: Withdraw a bid
+
+**Actors:** [Buyer](#ac2)
+
+**Main scenario:**
+1. [Buyer](#ac2) reports to the system a willingness to withdraw their bid.
+2. System checks if an auction is still active. ([BR3](#br3))
+3. System checks if the [Buyer](#ac2)'s bid is the current highest bid.
+4. System removes the bid from the auction.
+5. System updates the current highest bid to the next highest bid if available.
+
+**Alternative scenarios:** 
+
+2.A. Time of the auction elapsed.
+* 2.A.1. System informs [Buyer](#ac2) that bid withdrawal is no longer possible.
+* 2.A.2. End of use case.
+
+3.A. The bid is the current highest bid.
+* 3.A.1. System informs [Buyer](#ac2) that the highest bid cannot be withdrawn.
+* 3.A.2. End of use case.
+
+---
+
 
 ## Business objects (also known as domain or IT objects)
 
@@ -214,9 +282,9 @@ Bidding at auction requires submitting an amount higher than current by a minimu
 Auction is won by [Buyer](#ac2) who submitted the highest bid before the end of the auction (time expires).
 
 <a id="br3"></a>
-### BR3: Checking the status of auction
+### BR3: Auction Status
 
-An auction is considered active from its creation time until the predefined end time has elapsed. Bids can only be placed on auctions with active status.
+An auction is considered active from its creation time until the predefined end time elapses. Once a bid is placed, [Seller](#ac1) is not allowed to withdraw a product. After an auction duration elapses, bids cannot be placed.
 
 <a id="br4"></a>
 ### BR4: Validating the product
@@ -238,11 +306,17 @@ All auctions must have a predetermined length. The auction automatically closes 
 
 ## CRUDL Matrix
 
-
-| Use case                                  | Auction | Product | Bid | Payment |
-| ----------------------------------------- | ------- | ------- | --- | --- |
-| UC1: Offering a product at an auction     |    C    |    C    | ... | ...|
-| UC2: Bidding on a product                 |   RU |   R   | C | ...|
-| UC3: Receiving auction outcome notification | R | RU | R| ...|
-| UC4: Transferring money to Seller | R | ... | R| CU |
-| UC5: Transferring a product to Buyer | ... | RU | ...| RU|
+| Use case                                  | Auction | Product | Bid   | Payment |
+| ----------------------------------------- | ------- | ------- | ---   | ---     |
+| UC1: Offering a product at an auction     |    C    | C       | ...   | ...     |
+| UC2: Bidding on a product                 |   RU    | R       | C     | ...     |
+| UC3: Receiving auction outcome notification | R     | RU      | R     | ...     |
+| UC4: Transferring money to Seller         | R       | ...     | R     | CU      |
+| UC5: Transferring a product to Buyer      | ...     | RU      | ...   | RU      |
+| UC6: Withdrawing a product from auction   | RUD     | RUD     | ...   | ...     |
+| UC7: Modifying a bid                       | RU      |  R      | RU    | ...     |
+| UC8: Withdraw a bid                       | RU      |  R      | RUD   | ...     |
+| UC9: Withdraw a payment                   | R       |  R      | R     | RUD     |
+| UC10: List auction details                | RL      |  R      | RL    | ...     |
+| UC11: List product details                | ...     |  RL     | ...   | ...     |
+| UC12: List payment details                | R       |  ...    | R     | RL      |

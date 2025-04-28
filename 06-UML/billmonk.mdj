@@ -3058,7 +3058,7 @@
 								"reference": {
 									"$ref": "AAAAAAF4qyj+LnGbBog="
 								},
-								"aggregation": "shared"
+								"aggregation": "composite"
 							}
 						},
 						{
@@ -4581,7 +4581,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 451.578125,
-											"top": 277,
+											"top": 285,
 											"width": 98.28076171875,
 											"height": 13,
 											"text": "person in Person"
@@ -4595,7 +4595,7 @@
 											"font": "Arial;13;1",
 											"parentStyle": true,
 											"left": 421,
-											"top": 277,
+											"top": 285,
 											"width": 24.578125,
 											"height": 13,
 											"text": "loop"
@@ -4630,14 +4630,14 @@
 															"font": "Arial;13;0",
 															"parentStyle": true,
 															"left": 436,
-															"top": 310,
+															"top": 318,
 															"height": 13
 														}
 													],
 													"font": "Arial;13;0",
 													"parentStyle": true,
 													"left": 416,
-													"top": 295,
+													"top": 303,
 													"width": 408,
 													"height": 43,
 													"guardLabel": {
@@ -4648,7 +4648,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 416,
-											"top": 295,
+											"top": 303,
 											"width": 408,
 											"height": 43
 										}
@@ -4656,7 +4656,7 @@
 									"font": "Arial;13;0",
 									"parentStyle": false,
 									"left": 416,
-									"top": 272,
+									"top": 280,
 									"width": 408,
 									"height": 160,
 									"nameLabel": {
@@ -4690,12 +4690,12 @@
 											},
 											"font": "Arial;13;0",
 											"parentStyle": false,
-											"left": 655,
-											"top": 340,
-											"width": 18.0654296875,
+											"left": 635,
+											"top": 344,
+											"width": 59.25537109375,
 											"height": 13,
-											"alpha": 1.5707963267948966,
-											"distance": 10,
+											"alpha": 1.4994895726695407,
+											"distance": 14.035668847618199,
 											"hostEdge": {
 												"$ref": "AAAAAAGWdsXAGZE7/Gc="
 											},
@@ -4807,9 +4807,9 @@
 											},
 											"font": "Arial;13;0",
 											"parentStyle": false,
-											"left": 460,
+											"left": 440,
 											"top": 364,
-											"width": 18.0654296875,
+											"width": 59.25537109375,
 											"height": 13,
 											"alpha": 1.5707963267948966,
 											"distance": 10,

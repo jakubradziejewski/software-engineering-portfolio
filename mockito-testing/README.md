@@ -1,5 +1,6 @@
-# 10-Mocks
-Jakub Radziejewski 160148
+# Mockito Testing
+
+Expense-management examples demonstrate Mockito stubbing and interaction/order verification, with a small database test double.
 
 ## Question 2.1. 
 

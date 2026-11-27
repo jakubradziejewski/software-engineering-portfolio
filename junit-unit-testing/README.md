@@ -1,5 +1,6 @@
-# 09-UT
-Jakub Radziejewski 160148
+# JUnit Unit Testing
+
+JUnit examples cover calculator operations, audiobook price rules, and the distinction between test failures and errors.
 
 ## Answers to questions:
 ### Question 3.1
